@@ -1,1 +1,0 @@
-# Mehndify-v2-trial
