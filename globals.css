@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  /* Visible keyboard focus everywhere — accessibility floor, not optional. */
+  :focus-visible {
+    outline: 2px solid theme("colors.henna.DEFAULT");
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: theme("colors.champagne.300");
+    color: theme("colors.forest.900");
+  }
+}
+
+@layer utilities {
+  .container-mehndify {
+    @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+  }
+
+  /* Card lift — the one recurring signature micro-interaction across
+     the marketplace (artist cards, design cards, dashboard tiles). */
+  .card-lift {
+    @apply transition-all duration-300 ease-premium shadow-card hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  .gold-divider {
+    @apply h-px w-12 bg-champagne-500;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-forest-100 bg-white px-4 py-3 text-sm text-ink transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-henna;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
